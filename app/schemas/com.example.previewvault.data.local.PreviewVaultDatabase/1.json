@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fd611c223967f8d9974b46aa6b59cb83",
+    "entities": [
+      {
+        "tableName": "captured_messages",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `source_package` TEXT NOT NULL, `captured_at_ms` INTEGER NOT NULL, `message_at_ms` INTEGER, `content_kind` TEXT NOT NULL, `dedupe_signature` TEXT NOT NULL, `signature_has_message_time` INTEGER NOT NULL, `encrypted_payload` BLOB NOT NULL, `schema_version` INTEGER NOT NULL DEFAULT 1)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourcePackage",
+            "columnName": "source_package",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAtMs",
+            "columnName": "captured_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "messageAtMs",
+            "columnName": "message_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "contentKind",
+            "columnName": "content_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dedupeSignature",
+            "columnName": "dedupe_signature",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "signatureHasMessageTime",
+            "columnName": "signature_has_message_time",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedPayload",
+            "columnName": "encrypted_payload",
+            "affinity": "BLOB",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schema_version",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_captured_messages_dedupe_signature",
+            "unique": false,
+            "columnNames": [
+              "dedupe_signature"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_captured_messages_dedupe_signature` ON `${TABLE_NAME}` (`dedupe_signature`)"
+          },
+          {
+            "name": "index_captured_messages_captured_at_ms",
+            "unique": false,
+            "columnNames": [
+              "captured_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_captured_messages_captured_at_ms` ON `${TABLE_NAME}` (`captured_at_ms`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fd611c223967f8d9974b46aa6b59cb83')"
+    ]
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "description": "Synthetic, privacy-safe NotificationSnapshot parser fixtures. Expected counts cover extraction before repository dedupe unless otherwise noted.",
+  "snapshotSchema": "docs/02_ARCHITECTURE.md#NotificationSnapshot",
+  "cases": [
+    {
+      "id": "messenger_simple_text",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|101",
+        "postedAtEpochMs": 1795000000000,
+        "notificationId": 101,
+        "isGroupSummary": false,
+        "title": "Alex",
+        "conversationTitle": null,
+        "text": "Are you free tomorrow?",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 1,
+      "expectedBodies": ["Are you free tomorrow?"],
+      "expectedKinds": ["TEXT"]
+    },
+    {
+      "id": "reject_other_app",
+      "snapshot": {
+        "packageName": "com.whatsapp",
+        "notificationKey": "test|102",
+        "postedAtEpochMs": 1795000001000,
+        "notificationId": 102,
+        "isGroupSummary": false,
+        "title": "Taylor",
+        "conversationTitle": null,
+        "text": "Not your supported source",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    },
+    {
+      "id": "structured_two_messages_no_fallback_dup",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|103",
+        "postedAtEpochMs": 1795000002000,
+        "notificationId": 103,
+        "isGroupSummary": false,
+        "title": "Group Chat",
+        "conversationTitle": "Planning Group",
+        "text": "Two new messages",
+        "bigText": "See you soon",
+        "textLines": ["Morgan: Hi", "Alex: See you soon"],
+        "messages": [
+          {"sender": "Morgan", "text": "Hi", "timestampEpochMs": 1795000001000},
+          {"sender": "Alex", "text": "See you soon", "timestampEpochMs": 1795000002000}
+        ],
+        "category": "msg"
+      },
+      "expectedCount": 2,
+      "expectedBodies": ["Hi", "See you soon"],
+      "expectedKinds": ["TEXT", "TEXT"]
+    },
+    {
+      "id": "prefer_bigtext_over_text",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|104",
+        "postedAtEpochMs": 1795000003000,
+        "notificationId": 104,
+        "isGroupSummary": false,
+        "title": "Alex",
+        "conversationTitle": null,
+        "text": "This is only the short",
+        "bigText": "This is the full longer preview text",
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 1,
+      "expectedBodies": ["This is the full longer preview text"],
+      "expectedKinds": ["TEXT"]
+    },
+    {
+      "id": "reject_group_summary",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|105",
+        "postedAtEpochMs": 1795000004000,
+        "notificationId": 105,
+        "isGroupSummary": true,
+        "title": "Messenger",
+        "conversationTitle": null,
+        "text": "3 new messages",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    },
+    {
+      "id": "reject_blank_text",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|106",
+        "postedAtEpochMs": 1795000005000,
+        "notificationId": 106,
+        "isGroupSummary": false,
+        "title": "Alex",
+        "conversationTitle": null,
+        "text": "  \n\t ",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    },
+    {
+      "id": "unicode_and_newline",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|107",
+        "postedAtEpochMs": 1795000006000,
+        "notificationId": 107,
+        "isGroupSummary": false,
+        "title": "Sam",
+        "conversationTitle": null,
+        "text": "Hello 😊\nSalamat!",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 1,
+      "expectedBodies": ["Hello 😊\nSalamat!"],
+      "expectedKinds": ["TEXT"]
+    },
+    {
+      "id": "limited_media_preview",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|108",
+        "postedAtEpochMs": 1795000007000,
+        "notificationId": 108,
+        "isGroupSummary": false,
+        "title": "Alex",
+        "conversationTitle": null,
+        "text": "sent a photo",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 1,
+      "expectedBodies": ["sent a photo"],
+      "expectedKinds": ["LIMITED_PREVIEW"]
+    },
+    {
+      "id": "reject_nonmessage_call",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|109",
+        "postedAtEpochMs": 1795000008000,
+        "notificationId": 109,
+        "isGroupSummary": false,
+        "title": "Incoming call",
+        "conversationTitle": null,
+        "text": "Alex is calling",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "call"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    },
+    {
+      "id": "reject_generic_count",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|110",
+        "postedAtEpochMs": 1795000009000,
+        "notificationId": 110,
+        "isGroupSummary": false,
+        "title": "Messenger",
+        "conversationTitle": null,
+        "text": "4 new messages",
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    },
+    {
+      "id": "structured_without_sender",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|111",
+        "postedAtEpochMs": 1795000010000,
+        "notificationId": 111,
+        "isGroupSummary": false,
+        "title": null,
+        "conversationTitle": null,
+        "text": "Question?",
+        "bigText": null,
+        "textLines": [],
+        "messages": [
+          {"sender": null, "text": "Question?", "timestampEpochMs": 1795000010000}
+        ],
+        "category": "msg"
+      },
+      "expectedCount": 1,
+      "expectedBodies": ["Question?"],
+      "expectedKinds": ["TEXT"]
+    },
+    {
+      "id": "redacted_no_body",
+      "snapshot": {
+        "packageName": "com.facebook.orca",
+        "notificationKey": "test|112",
+        "postedAtEpochMs": 1795000011000,
+        "notificationId": 112,
+        "isGroupSummary": false,
+        "title": "Messenger",
+        "conversationTitle": null,
+        "text": null,
+        "bigText": null,
+        "textLines": [],
+        "messages": [],
+        "category": "msg"
+      },
+      "expectedCount": 0,
+      "expectedBodies": [],
+      "expectedKinds": []
+    }
+  ],
+  "repositoryDedupeScenarios": [
+    {
+      "id": "timestamped_repeat_same",
+      "input": [
+        {"signatureParts": ["com.facebook.orca", "test|201", "Alex", "", "Hi", "1795000020000"], "hasReliableMessageTimestamp": true, "capturedAtEpochMs": 1795000021000},
+        {"signatureParts": ["com.facebook.orca", "test|201", "Alex", "", "Hi", "1795000020000"], "hasReliableMessageTimestamp": true, "capturedAtEpochMs": 1795000022000}
+      ],
+      "expectedPersistedCount": 1
+    },
+    {
+      "id": "timestamped_same_body_different_message_time",
+      "input": [
+        {"signatureParts": ["com.facebook.orca", "test|202", "Alex", "", "Hi", "1795000030000"], "hasReliableMessageTimestamp": true, "capturedAtEpochMs": 1795000031000},
+        {"signatureParts": ["com.facebook.orca", "test|202", "Alex", "", "Hi", "1795000031000"], "hasReliableMessageTimestamp": true, "capturedAtEpochMs": 1795000032000}
+      ],
+      "expectedPersistedCount": 2
+    },
+    {
+      "id": "untimestamped_same_body_within_ninety_seconds",
+      "input": [
+        {"signatureParts": ["com.facebook.orca", "test|203", "Alex", "", "Ping"], "hasReliableMessageTimestamp": false, "capturedAtEpochMs": 1795000040000},
+        {"signatureParts": ["com.facebook.orca", "test|203", "Alex", "", "Ping"], "hasReliableMessageTimestamp": false, "capturedAtEpochMs": 1795000080000}
+      ],
+      "expectedPersistedCount": 1
+    },
+    {
+      "id": "untimestamped_same_body_after_ninety_seconds",
+      "input": [
+        {"signatureParts": ["com.facebook.orca", "test|204", "Alex", "", "Ping"], "hasReliableMessageTimestamp": false, "capturedAtEpochMs": 1795000050000},
+        {"signatureParts": ["com.facebook.orca", "test|204", "Alex", "", "Ping"], "hasReliableMessageTimestamp": false, "capturedAtEpochMs": 1795000150000}
+      ],
+      "expectedPersistedCount": 2
+    }
+  ]
+}

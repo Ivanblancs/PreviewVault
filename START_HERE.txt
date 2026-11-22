@@ -1,0 +1,16 @@
+PREVIEWVAULT — READY FOR CODEX
+==============================
+
+This is a documentation/specification package, not a prebuilt app.
+
+1. Extract the ZIP contents into a fresh Android project folder.
+2. Open THAT FOLDER in Codex (the folder containing AGENTS.md).
+3. Open CODEX_PROMPT.md, copy its implementation prompt, and paste it into Codex.
+4. Allow Codex to create code and run commands in that folder.
+5. When completed, check docs/IMPLEMENTATION_NOTES.md for real build/test results.
+6. Install/debug the Android APK (only if successfully built) on your own phone.
+
+The app intentionally saves *received Messenger notification previews*.
+It cannot universally recover deleted messages or know whether a sender unsent something.
+
+Original technical reference: Android NotificationListenerService.

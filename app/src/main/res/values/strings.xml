@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PreviewVault</string>
+    <string name="listener_label">PreviewVault notification access</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="loading">Loading saved previewsâ€¦</string>
+
+    <!-- Welcome / disclosure (Screen A) -->
+    <string name="welcome_title">Keep the previews you receive</string>
+    <string name="welcome_description">PreviewVault saves the text shown in Messenger notifications on this Android device, so you can find it later. It can\'t retrieve past messages, hidden text, or messages that never appeared in a notification.</string>
+    <string name="welcome_disclosure_title">Before you continue</string>
+    <string name="welcome_disclosure">Notification access lets PreviewVault receive notifications posted on this phone. PreviewVault is built to process only Facebook Messenger notifications, and stores available sender names and message preview text locally with encryption. Other apps\' notification content is ignored. Nothing is uploaded. You can pause capture, revoke access in Android Settings, or delete history at any time.</string>
+    <string name="welcome_consent">I understand what notification access permits and agree to local capture of Messenger notification previews.</string>
+    <string name="welcome_continue">Continue to notification access</string>
+    <string name="welcome_not_now">Not now</string>
+    <string name="welcome_not_now_note">\"Not now\" opens the app without saving anything. You can set up saving later in Settings.</string>
+    <string name="welcome_independent">PreviewVault is independent and is not affiliated with Meta or Messenger.</string>
+
+    <!-- Setup status (Screen B) -->
+    <string name="setup_title">Set up saving</string>
+    <string name="setup_access_label">Notification access</string>
+    <string name="setup_saving_label">Saving previews</string>
+    <string name="setup_messenger_label">Messenger notifications</string>
+    <string name="setup_messenger_value">Must be enabled in Messenger and Android</string>
+    <string name="setup_state_on">On</string>
+    <string name="setup_state_off">Off</string>
+    <string name="setup_state_active">Active</string>
+    <string name="setup_state_paused">Paused</string>
+    <string name="setup_open_settings">Open Android settings</string>
+    <string name="setup_open_settings_note">Grant notification access to PreviewVault, then come back.</string>
+    <string name="setup_start_saving">Start saving previews</string>
+    <string name="setup_go_to_previews">Go to saved previews</string>
+    <string name="setup_help_hidden">If Messenger hides message previews, PreviewVault won\'t be able to read them.</string>
+    <string name="setup_consent_needed">Review the disclosure first. PreviewVault won\'t save anything until you agree.</string>
+    <string name="setup_review_disclosure">Review disclosure</string>
+
+    <!-- Timeline (Screen C) -->
+    <string name="timeline_title">Saved previews</string>
+    <string name="status_active">Capture active</string>
+    <string name="status_paused">Capture paused</string>
+    <string name="status_access_off">Notification access is off</string>
+    <string name="status_not_consented">Saving is not set up</string>
+    <string name="status_error">Saving ran into a problem</string>
+    <string name="status_manage_access">Manage access</string>
+    <string name="status_set_up">Set up</string>
+    <string name="status_resume">Resume</string>
+    <string name="status_details">Details</string>
+    <plurals name="saved_count">
+        <item quantity="one">%d saved preview</item>
+        <item quantity="other">%d saved previews</item>
+    </plurals>
+    <string name="search_hint">Search names or previews</string>
+    <string name="filter_any_time">Any time</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_7_days">Last 7 days</string>
+    <string name="filter_30_days">Last 30 days</string>
+    <string name="filter_all_senders">All senders</string>
+    <string name="filter_sender_prefix">Sender: %1$s</string>
+    <string name="filter_oldest_first">Oldest first</string>
+    <string name="filter_newest_first">Newest first</string>
+    <string name="filter_reset">Reset filters</string>
+    <string name="row_label_saved_preview">Saved preview</string>
+    <string name="row_unknown_sender">Unknown sender</string>
+    <string name="row_in_conversation">In %1$s</string>
+    <string name="time_today">Today</string>
+    <string name="time_yesterday">Yesterday</string>
+
+    <string name="empty_access_off_title">Notification access is off</string>
+    <string name="empty_access_off_body">Enable access to start saving previews.</string>
+    <string name="empty_paused_title">Capture is paused</string>
+    <string name="empty_paused_body">Saved previews will remain here, but new ones won\'t be saved.</string>
+    <string name="empty_none_title">No previews saved yet</string>
+    <string name="empty_none_body">When Messenger sends a notification with visible message text, it\'ll appear here.</string>
+    <string name="empty_not_consented_title">Saving is not set up</string>
+    <string name="empty_not_consented_body">PreviewVault only saves previews after you read the disclosure and agree.</string>
+    <string name="empty_search_title">No matches</string>
+    <string name="empty_search_body">Try another word or sender name.</string>
+
+    <string name="error_unreadable_title">Saved previews can\'t be opened</string>
+    <string name="error_unreadable_body">Saved previews can\'t be opened on this device. You can clear local history and start fresh.</string>
+    <string name="error_unreadable_action">Clear local history</string>
+    <string name="error_unreadable_confirm">Delete all saved previews? This can\'t be undone.</string>
+    <string name="error_storage_body">The last preview could not be saved. Your existing previews are unchanged.</string>
+
+    <!-- Detail (Screen D) -->
+    <string name="detail_title">Saved preview</string>
+    <string name="detail_sender">Sender</string>
+    <string name="detail_conversation">Conversation</string>
+    <string name="detail_captured_at">Captured at</string>
+    <string name="detail_source">Source</string>
+    <string name="detail_source_value">Messenger notification</string>
+    <string name="detail_preview_text">Preview text</string>
+    <string name="detail_limited_preview">Limited preview</string>
+    <string name="detail_context_note">This is what appeared in an Android notification, not a live view of Messenger.</string>
+    <string name="detail_delete">Delete preview</string>
+    <string name="detail_delete_confirm">Delete this saved preview? This can\'t be undone.</string>
+    <string name="detail_not_found_title">Preview not found</string>
+    <string name="detail_not_found_body">It may have been deleted or removed by your retention setting.</string>
+
+    <!-- Settings (Screen E) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_capture">Capture</string>
+    <string name="settings_save_switch">Save new Messenger previews</string>
+    <string name="settings_save_switch_needs_consent">Review the disclosure to turn this on.</string>
+    <string name="settings_save_switch_needs_access">Grant Android notification access to turn this on.</string>
+    <string name="settings_access_row">Android notification access</string>
+    <string name="settings_access_granted">Granted</string>
+    <string name="settings_access_not_granted">Not granted</string>
+    <string name="settings_manage_access">Manage access</string>
+    <string name="settings_access_note">Notification access remains enabled in Android even if saving is paused here. Revoke it in system settings to remove access completely.</string>
+    <string name="settings_withdraw_consent">Withdraw consent</string>
+    <string name="settings_withdraw_consent_confirm">Stop saving and withdraw your consent? Existing saved previews stay on this device until you delete them.</string>
+    <string name="settings_review_disclosure">Review disclosure</string>
+    <string name="settings_section_history">History</string>
+    <string name="settings_retention_label">Automatically delete after</string>
+    <string name="retention_7">7 days</string>
+    <string name="retention_30">30 days (default)</string>
+    <string name="retention_90">90 days</string>
+    <string name="retention_forever">Keep until storage limit</string>
+    <string name="settings_cap_note">To protect your storage, the app keeps up to 3,000 entries, deleting oldest items first.</string>
+    <string name="settings_clear_all">Clear all saved previews</string>
+    <string name="settings_clear_all_confirm">Delete all saved previews? This can\'t be undone.</string>
+    <string name="settings_section_security">App lock</string>
+    <string name="settings_app_lock">Require device unlock to open PreviewVault</string>
+    <string name="settings_app_lock_note">Uses your fingerprint, face or screen lock. It protects the app screens only. Capturing in the background keeps working while your phone is locked.</string>
+    <string name="settings_app_lock_unavailable">Set a screen lock in Android Settings to use this.</string>
+    <string name="settings_app_lock_prompt_title">Unlock PreviewVault</string>
+    <string name="settings_section_privacy">Privacy &amp; about</string>
+    <string name="settings_privacy_summary">All previews stay on this device. Sensitive fields are encrypted locally. No accounts or cloud sync.</string>
+    <string name="settings_view_privacy">View privacy explanation</string>
+    <string name="settings_independent">PreviewVault is independent and is not affiliated with Meta or Messenger.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- About / privacy page -->
+    <string name="about_title">Privacy explanation</string>
+    <string name="about_body">PreviewVault uses Android\'s notification access permission to save text previews received from Messenger on this phone. It stores the visible text and available sender/conversation labels locally, encrypts sensitive fields, and does not transmit them to a server. You can pause saving, delete records, or revoke notification access in Android Settings. It cannot recover messages that were never displayed in a notification.</string>
+    <string name="about_limits_title">What PreviewVault cannot do</string>
+    <string name="about_limit_1">It cannot retrieve past messages or conversation history from Messenger.</string>
+    <string name="about_limit_2">It cannot read previews that Messenger or Android hides, redacts or never posts.</string>
+    <string name="about_limit_3">It cannot tell whether a message was later removed by its sender. A notification disappearing is not proof of that, so previews are only ever labeled \"Saved preview\".</string>
+    <string name="about_limit_4">It does not save photos, videos, audio or other attachments, only the text a notification shows.</string>
+    <string name="about_limit_5">Capture can be missed if the app is force-stopped, battery-restricted by your phone maker, or if access is revoked.</string>
+    <string name="about_storage_title">How it is stored</string>
+    <string name="about_storage_body">Sender, conversation and preview text are encrypted with a key held in the Android Keystore before they are written to the app\'s private database. Capture time and the source app are stored unencrypted. The history is excluded from Android backups, so uninstalling the app permanently deletes it. There is no export or sharing feature.</string>
+
+    <!-- App lock screen -->
+    <string name="lock_title">PreviewVault is locked</string>
+    <string name="lock_body">Unlock with your fingerprint, face or screen lock to see saved previews.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_failed">Couldn\'t unlock. Try again.</string>
+</resources>
+
