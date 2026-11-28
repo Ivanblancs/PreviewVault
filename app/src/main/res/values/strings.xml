@@ -168,6 +168,11 @@
     <string name="diag_connected">Connected</string>
     <string name="diag_not_connected">Not connected</string>
     <string name="diag_reconnect">Reconnect</string>
+    <string name="diag_row_battery">Battery</string>
+    <string name="diag_battery_unrestricted">Unrestricted</string>
+    <string name="diag_battery_restricted">Optimized (may stop saving)</string>
+    <string name="diag_battery_settings">Battery settings</string>
+    <string name="diag_battery_warning">Android is battery-optimizing PreviewVault, so it can stop receiving notifications when you leave the app. Tap Battery settings, choose All apps, find PreviewVault and set it to Don\'t optimize / Unrestricted. On Xiaomi, Oppo, Vivo, realme, Huawei or Samsung phones also allow Autostart / background activity and lock the app in Recents.</string>
     <string name="diag_state_active">On</string>
     <string name="diag_state_paused">Paused</string>
     <string name="diag_state_not_consented">Not set up</string>

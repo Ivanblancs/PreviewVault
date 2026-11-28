@@ -1,5 +1,11 @@
 package com.example.previewvault.ui.diagnostics
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,10 +29,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.previewvault.R
 import com.example.previewvault.domain.diagnostics.Finding
@@ -49,8 +60,17 @@ fun DiagnosticsScreen(
     onBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    // Re-read on resume: the user may have just changed it in Android settings.
+    var batteryUnrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
+    LifecycleResumeEffect(Unit) {
+        batteryUnrestricted = isBatteryUnrestricted(context)
+        onPauseOrDispose { }
+    }
     DiagnosticsContent(
         state = state,
+        batteryUnrestricted = batteryUnrestricted,
+        onBatterySettings = { openBatterySettings(context) },
         onReconnect = viewModel::reconnectListener,
         onReset = viewModel::resetCounters,
         onManageAccess = onManageAccess,
@@ -62,6 +82,8 @@ fun DiagnosticsScreen(
 @Composable
 fun DiagnosticsContent(
     state: DiagnosticsUiState,
+    batteryUnrestricted: Boolean,
+    onBatterySettings: () -> Unit,
     onReconnect: () -> Unit,
     onReset: () -> Unit,
     onManageAccess: () -> Unit,
@@ -100,6 +122,17 @@ fun DiagnosticsContent(
                 stringResource(if (state.listenerConnected) R.string.diag_connected else R.string.diag_not_connected),
             )
             StatRow(stringResource(R.string.diag_row_saving), stringResource(captureStateLabel(state.captureState)))
+            StatRow(
+                stringResource(R.string.diag_row_battery),
+                stringResource(if (batteryUnrestricted) R.string.diag_battery_unrestricted else R.string.diag_battery_restricted),
+            )
+            if (!batteryUnrestricted) {
+                StatusBanner(
+                    tone = Tone.Warning,
+                    text = stringResource(R.string.diag_battery_warning),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
             Row(
                 modifier = Modifier.padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -110,6 +143,12 @@ fun DiagnosticsContent(
                 OutlinedButton(onClick = onManageAccess, modifier = Modifier.heightIn(min = MinTouchTarget)) {
                     Text(stringResource(R.string.settings_manage_access))
                 }
+            }
+            OutlinedButton(
+                onClick = onBatterySettings,
+                modifier = Modifier.padding(horizontal = 8.dp).heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.diag_battery_settings))
             }
             HorizontalDivider(Modifier.padding(vertical = 12.dp))
 
@@ -204,6 +243,25 @@ private fun StatRow(label: String, value: String) {
     ) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** True when Android exempts this app from battery optimization (Doze/app standby won't hold back the listener). */
+private fun isBatteryUnrestricted(context: Context): Boolean =
+    context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
+
+/**
+ * Opens the system battery-optimization list (no extra permission needed). Some OEM builds lack it,
+ * so fall back to this app's App info page, where battery can be set to Unrestricted.
+ */
+private fun openBatterySettings(context: Context) {
+    try {
+        context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: ActivityNotFoundException) {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
     }
 }
 
