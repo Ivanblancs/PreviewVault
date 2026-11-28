@@ -1,5 +1,6 @@
 package com.example.previewvault.capture
 
+import com.example.previewvault.domain.diagnostics.SkipReason
 import com.example.previewvault.domain.model.MessageCandidate
 import com.example.previewvault.domain.model.NotificationSnapshot
 
@@ -14,10 +15,20 @@ import com.example.previewvault.domain.model.NotificationSnapshot
  */
 class CandidateExtractor {
 
+    /**
+     * Why [extract] refuses this notification before looking at any text, or null when it passes those
+     * checks. Used only for the diagnostics screen; same rules, same order as [extract].
+     */
+    fun skipReason(snapshot: NotificationSnapshot): SkipReason? = when {
+        snapshot.isGroupSummary -> SkipReason.GROUP_SUMMARY
+        snapshot.isOngoing -> SkipReason.ONGOING
+        !CapturePolicy.isMessageCategory(snapshot.category) -> SkipReason.NON_MESSAGE_CATEGORY
+        else -> null
+    }
+
     fun extract(snapshot: NotificationSnapshot, capturedAtEpochMs: Long): List<MessageCandidate> {
         if (!CapturePolicy.isAllowedPackage(snapshot.packageName)) return emptyList()
-        if (snapshot.isGroupSummary || snapshot.isOngoing) return emptyList()
-        if (!CapturePolicy.isMessageCategory(snapshot.category)) return emptyList()
+        if (skipReason(snapshot) != null) return emptyList()
 
         val title = TextSanitizer.clean(snapshot.title, CapturePolicy.MAX_NAME_CHARS, keepNewlines = false)
         val conversationTitle =

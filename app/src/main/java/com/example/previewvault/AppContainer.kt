@@ -12,6 +12,8 @@ import com.example.previewvault.core.crypto.HmacSignatureHasher
 import com.example.previewvault.core.crypto.KeystoreKeys
 import com.example.previewvault.core.permissions.NotificationAccessMonitor
 import com.example.previewvault.core.time.SystemClock
+import com.example.previewvault.data.diagnostics.DiagnosticsStore
+import com.example.previewvault.data.diagnostics.PrefsDiagnosticsPersistence
 import com.example.previewvault.data.local.PreviewVaultDatabase
 import com.example.previewvault.data.local.RoomCapturedMessageStore
 import com.example.previewvault.data.preferences.DataStoreSettingsStore
@@ -67,6 +69,9 @@ class AppContainer(context: Context) {
     private val _storageFailure = MutableStateFlow<StorageFailure?>(null)
     val storageFailure: StateFlow<StorageFailure?> = _storageFailure
 
+    /** Counts and yes/no facts about what the listener saw. Never any message content. */
+    val diagnostics = DiagnosticsStore(PrefsDiagnosticsPersistence(appContext), SystemClock)
+
     val captureProcessor = CaptureProcessor(
         extractor = CandidateExtractor(),
         repository = repository,
@@ -74,6 +79,7 @@ class AppContainer(context: Context) {
         access = accessMonitor,
         clock = SystemClock,
         health = CaptureHealthSink { _storageFailure.value = it },
+        diagnostics = diagnostics,
     )
 
     /** Single user-visible capture state, derived from consent + OS grant + in-app switch + health. */

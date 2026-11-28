@@ -21,6 +21,8 @@ import com.example.previewvault.ui.ViewModelFactories
 import com.example.previewvault.ui.about.AboutScreen
 import com.example.previewvault.ui.detail.DetailScreen
 import com.example.previewvault.ui.detail.DetailViewModel
+import com.example.previewvault.ui.diagnostics.DiagnosticsScreen
+import com.example.previewvault.ui.diagnostics.DiagnosticsViewModel
 import com.example.previewvault.ui.lock.AuthRunner
 import com.example.previewvault.ui.onboarding.OnboardingViewModel
 import com.example.previewvault.ui.onboarding.WelcomeScreen
@@ -38,6 +40,7 @@ object Routes {
     const val DETAIL = "detail/{$DETAIL_ID_ARG}"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+    const val DIAGNOSTICS = "diagnostics"
     fun detail(id: Long) = "detail/$id"
 }
 
@@ -142,8 +145,14 @@ fun AppNavHost(
                 onManageAccess = openAccess,
                 onReviewDisclosure = { navController.navigate(Routes.WELCOME) },
                 onOpenPrivacy = { navController.navigate(Routes.ABOUT) },
+                onOpenDiagnostics = { navController.navigate(Routes.DIAGNOSTICS) },
                 onBack = { navController.popBackStack() },
             )
+        }
+
+        composable(Routes.DIAGNOSTICS) {
+            val vm: DiagnosticsViewModel = viewModel(factory = factories.diagnostics)
+            DiagnosticsScreen(viewModel = vm, onManageAccess = openAccess, onBack = { navController.popBackStack() })
         }
 
         composable(Routes.ABOUT) {

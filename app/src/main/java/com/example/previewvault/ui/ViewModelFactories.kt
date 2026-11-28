@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.previewvault.AppContainer
 import com.example.previewvault.core.time.SystemClock
 import com.example.previewvault.ui.detail.DetailViewModel
+import com.example.previewvault.ui.diagnostics.DiagnosticsViewModel
 import com.example.previewvault.ui.onboarding.OnboardingViewModel
 import com.example.previewvault.ui.settings.SettingsViewModel
 import com.example.previewvault.ui.setup.SetupViewModel
@@ -38,6 +39,18 @@ class ViewModelFactories(private val container: AppContainer) {
         initializer {
             val handle: SavedStateHandle = createSavedStateHandle()
             DetailViewModel(handle.get<Long>(DETAIL_ID_ARG) ?: -1L, container.repository)
+        }
+    }
+
+    val diagnostics: ViewModelProvider.Factory = viewModelFactory {
+        initializer {
+            DiagnosticsViewModel(
+                container.diagnostics,
+                container.accessMonitor.granted,
+                container.accessMonitor.connected,
+                container.captureState,
+                container.accessMonitor::requestRebindIfNeeded,
+            )
         }
     }
 

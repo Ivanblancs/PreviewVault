@@ -57,6 +57,7 @@ fun SettingsScreen(
     onReviewDisclosure: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onBack: () -> Unit,
+    onOpenDiagnostics: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     SettingsContent(
@@ -72,6 +73,7 @@ fun SettingsScreen(
         onClearAll = viewModel::clearAll,
         onOpenPrivacy = onOpenPrivacy,
         onBack = onBack,
+        onOpenDiagnostics = onOpenDiagnostics,
     )
 }
 
@@ -90,6 +92,7 @@ fun SettingsContent(
     onClearAll: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onBack: () -> Unit,
+    onOpenDiagnostics: () -> Unit = {},
 ) {
     var confirmClear by remember { mutableStateOf(false) }
     var confirmWithdraw by remember { mutableStateOf(false) }
@@ -145,6 +148,12 @@ fun SettingsContent(
                 }
             }
             InfoNote(stringResource(R.string.settings_access_note))
+            TextButton(
+                onClick = onOpenDiagnostics,
+                modifier = Modifier.padding(horizontal = 8.dp).heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.settings_open_diagnostics))
+            }
             Row(
                 modifier = Modifier.padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
